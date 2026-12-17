@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nos mécanismes, Eurobot 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1e1e1e;--grey:#e9ecef;--y:#ffec99;--ys:#f08c00;--r:#ffc9c9;--rs:#e03131;--b:#a5d8ff;--bs:#1971c2;--v:#d0bfff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14171c;--ink:#eef0f2;--grey:#343a40;--y:#7a5c00;--r:#7d2a2a;--b:#14466e;--v:#4b3a80}}
+body{margin:0 auto;padding:20px 16px;max-width:680px;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",sans-serif}
+h1,h2{font-family:Kalam,cursive;line-height:1.2}
+section{margin-top:48px}
+svg{width:100%;height:auto;stroke:var(--ink);stroke-width:2;font:13px "Nunito Sans",sans-serif}
+text{fill:var(--ink);stroke:none}
+label{display:flex;gap:12px;align-items:center;margin:8px 0}
+label span{width:110px}
+input{flex:1;accent-color:var(--bs)}
+button{font:inherit;padding:6px 16px;border:2px solid var(--ink);border-radius:8px;background:var(--y);color:var(--ink);cursor:pointer}
+nav a{color:var(--bs);margin-right:16px}
+</style>
+</head>
+<body>
+<h1>Nos mécanismes pour Eurobot 2027</h1>
+<p>Trois modules à servos et moteur pas à pas, sans pneumatique. Déplace les curseurs ou lance l’animation. Ce sont des schémas de principe, encore à tester en vrai.</p>
+<nav><a href="#large">Grosse pince</a><a href="#tour">Élévateur</a><a href="#graal">Graal</a></nav>
+
+<section id="large">
+<h2>Grosse pince</h2>
+<p>Un servo et un pignon entraînent deux crémaillères en sens opposés. L’écart passe de 38 à 30 cm.</p>
+<svg viewBox="0 0 440 220" role="img" aria-label="Deux plaques qui se rapprochent">
+<rect x="100" y="60" width="240" height="100" rx="20" fill="var(--b)"/>
+<g id="L"><rect x="10" y="20" width="20" height="180" fill="var(--y)"/><rect x="30" y="123" width="240" height="14" fill="var(--y)"/></g>
+<g id="R"><rect x="410" y="20" width="20" height="180" fill="var(--r)"/><rect x="170" y="83" width="240" height="14" fill="var(--r)"/></g>
+<g id="gear"><circle cx="220" cy="110" r="13" fill="var(--grey)"/><path d="M220 97V123M207 110H233"/></g>
+<text id="w" x="220" y="30" text-anchor="middle"></text>
+</svg>
+<label><span>Serrage</span><input id="s1" type="range" min="0" max="100" value="0"></label>
+<button data-t="s1">Animer</button>
+</section>
+
+<section id="tour">
+<h2>Élévateur, rotation et petite pince</h2>
+<p>La vis monte le module, un servo tourne la pierre (0° mur, 90° tour, 180° porte) et un autre serre de 13 à 10 cm.</p>
+<svg viewBox="0 0 440 340" role="img" aria-label="Module qui monte le long de la vis, et pierre qui tourne">
+<rect x="180" y="30" width="24" height="270" fill="var(--grey)"/>
+<rect x="230" y="30" width="12" height="270" fill="var(--grey)"/>
+<rect x="166" y="300" width="52" height="30" fill="var(--bs)"/>
+<rect x="170" y="14" width="44" height="20" fill="var(--grey)"/>
+<g id="car">
+<rect x="170" y="250" width="80" height="34" rx="6" fill="var(--grey)"/>
+<rect x="134" y="248" width="36" height="38" fill="var(--v)"/>
+<rect x="40" y="244" width="94" height="8" fill="var(--grey)"/>
+<rect x="40" y="244" width="8" height="54" fill="var(--grey)"/>
+<rect id="jaw" x="126" y="244" width="8" height="54" fill="var(--y)"/>
+</g>
+<text x="252" y="120">Tige de guidage</text><text x="224" y="322">Moteur pas à pas</text>
+<text x="360" y="150" text-anchor="middle">Pierre vue de face</text>
+<g id="stone"><rect x="300" y="213" width="120" height="42" fill="var(--y)"/><circle cx="360" cy="234" r="5" fill="var(--rs)"/></g>
+</svg>
+<label><span>Hauteur</span><input id="s2" type="range" min="0" max="200" value="0"></label>
+<label><span>Rotation</span><input id="s3" type="range" min="0" max="180" value="0"></label>
+<label><span>Serrage</span><input id="s4" type="range" min="0" max="30" value="0"></label>
+<button data-t="s2,s3,s4">Animer</button>
+</section>
+
+<section id="graal">
+<h2>Came du Graal</h2>
+<p>Le tube rainuré est fixe. Le servo fait tourner un axe carré : les deux ergots suivent les rainures, donc le bras monte de 4 cm entre 0 et 180°, puis reste en haut jusqu’à 270°.</p>
+<svg viewBox="0 0 440 330" role="img" aria-label="Bras qui tourne et monte dans un tube fixe">
+<rect x="80" y="130" width="100" height="150" rx="8" fill="var(--grey)"/>
+<rect x="95" y="280" width="70" height="40" fill="var(--v)"/>
+<g id="grooves" fill="none" stroke-width="10" opacity=".35"></g>
+<g id="arm"><path id="rod" fill="none" stroke="var(--rs)" stroke-width="8"/><rect id="plate" y="86" width="36" height="10" fill="var(--r)"/></g>
+<circle id="p1" r="7" fill="var(--rs)"/><circle id="p2" r="7" fill="var(--rs)"/>
+<text x="340" y="40" text-anchor="middle">Vue de dessus</text>
+<circle cx="340" cy="140" r="70" fill="none" stroke-dasharray="4 5"/>
+<rect x="255" y="120" width="8" height="40" fill="var(--rs)"/><text x="250" y="180">Mur</text>
+<g id="top"><path d="M340 140H410" stroke-width="7"/><rect x="396" y="126" width="28" height="28" fill="var(--r)"/></g>
+<circle cx="340" cy="140" r="12" fill="var(--grey)"/>
+<text id="g" x="330" y="260" text-anchor="middle"></text>
+</svg>
+<label><span>Angle</span><input id="s5" type="range" min="0" max="270" value="0"></label>
+<button data-t="s5">Animer</button>
+</section>
+
+<script>
+const $=i=>document.getElementById(i),set=(i,k,v)=>$(i).setAttribute(k,v);
+const rise=a=>Math.min(a,180)/180*60;
+function draw(){
+const k=$('s1').value/100,d=40*k;
+set('L','transform',`translate(${d} 0)`);set('R','transform',`translate(${-d} 0)`);
+set('gear','transform',`rotate(${-180*k} 220 110)`);
+$('w').textContent=`Écart : ${(38-8*k).toFixed(1)} cm`;
+set('car','transform',`translate(0 ${-+$('s2').value})`);
+set('jaw','x',126-$('s4').value*1.6);
+set('stone','transform',`rotate(${$('s3').value} 360 234)`);
+const t=+$('s5').value,y=250-rise(t),pts=[-60,120].map(o=>(t+o)*Math.PI/180);
+pts.forEach((q,i)=>{const p='p'+(i+1);set(p,'cx',130+50*Math.sin(q));set(p,'cy',y);set(p,'opacity',Math.cos(q)>0?1:.25)});
+const x=130+110*Math.cos(t*Math.PI/180);
+set('rod','d',`M130 ${y}V91H${x}`);set('plate','x',x-18);
+set('arm','transform',`translate(0 ${-rise(t)})`);
+set('rod','d',`M130 250V91H${x}`);
+set('top','transform',`rotate(${t} 340 140)`);
+$('g').textContent=`${t}°, montée ${(rise(t)/15).toFixed(1)} cm`;
+}
+$('grooves').innerHTML=[-60,120].map(o=>{let s='',on=false;for(let a=0;a<=270;a+=3){const q=(a+o)*Math.PI/180;if(Math.cos(q)>0){s+=(on?'L':'M')+(130+50*Math.sin(q))+' '+(250-rise(a));on=true}else on=false}return `<path d="${s}"/>`}).join('');
+document.querySelectorAll('input').forEach(i=>i.oninput=draw);
+document.querySelectorAll('button').forEach(b=>{let id;b.onclick=()=>{
+if(id){clearInterval(id);id=0;b.textContent='Animer';return}
+let n=0;b.textContent='Pause';
+id=setInterval(()=>{const k=(1-Math.cos(++n/30))/2;b.dataset.t.split(',').forEach(i=>$(i).value=k*$(i).max);draw()},30)}});
+draw();
+</script>
+</body>
+</html>
