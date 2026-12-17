@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le robot en action</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1e1e1e}
+@media(prefers-color-scheme:dark){:root{--bg:#14171c;--ink:#eef0f2}}
+body{margin:0 auto;padding:16px;max-width:720px;background:var(--bg);color:var(--ink);font:16px/1.5 sans-serif}
+svg{width:100%;height:auto;stroke:#1e1e1e;stroke-width:4;border-bottom:4px solid var(--ink)}
+a{color:#1c7ed6}
+button{font:inherit;padding:6px 20px;margin:8px 0 32px;border:2px solid var(--ink);border-radius:8px;background:#ffec99;color:#1e1e1e;cursor:pointer}
+.y{fill:#ffd43b}.g{fill:#ced4da}.b{fill:#74c0fc}.r{fill:#ff8787}.v{fill:#b197fc}
+</style>
+</head>
+<body>
+<p><a href="index.html">← Les mécanismes</a></p>
+<h1>Le robot en action</h1>
+<p>Vue de côté, pour montrer l’idée. Les trajectoires ne sont pas à l’échelle.</p>
+
+<h2>1. Transporter trois pierres</h2>
+<svg id="s1" viewBox="0 0 1100 520"></svg>
+
+<h2>2. Retourner le linteau et le poser</h2>
+<svg id="s2" viewBox="0 0 1100 520"></svg>
+<button id="b2">Play</button>
+
+<h2>3. Poser le Graal sur le toit</h2>
+<svg id="s3" viewBox="0 0 1100 520"></svg>
+<button id="b3">Play</button>
+
+<script>
+const $=i=>document.getElementById(i);
+// x vers la droite, h = hauteur au-dessus du sol (mm)
+const rect=(x,h,w,ht,c,extra='')=>`<rect x="${x}" y="${500-h-ht}" width="${w}" height="${ht}" class="${c}" ${extra}/>`;
+const robot=x=>rect(x,20,200,200,'b')+rect(x+40,0,45,45,'g','rx="22"')+rect(x+130,0,45,45,'g','rx="22"')+rect(x+170,20,25,340,'g');
+function timeline(start,steps){
+  const keys=[[0,start]];
+  for(const[d,c]of steps){const[t,s]=keys.at(-1);keys.push([t+d,{...s,...c}])}
+  return{end:keys.at(-1)[0],at(t){
+    let i=1;while(i<keys.length-1&&t>keys[i][0])i++;
+    const[ta,a]=keys[i-1],[tb,b]=keys[i];
+    let k=Math.min(1,Math.max(0,(t-ta)/(tb-ta)));k=k*k*(3-2*k);
+    const o={};for(const n in a)o[n]=a[n]+(b[n]-a[n])*k;return o}}
+}
+
+// Scène 1 : la pile (x = position du robot, s = pile, h = hauteur, j = ouverture)
+const t1=timeline({x:0,s:650,h:0,j:30},[
+ [1.5,{x:350}],[.5,{j:0}],[.5,{h:20}],[2,{x:80,s:380}],[.5,{h:0}],[.5,{j:30}],[1,{x:0}],
+ [1,{x:80}],[.5,{j:0}],[.5,{h:20}],[2,{x:350,s:650}],[.5,{h:0}],[.5,{j:30}],[1.5,{x:0}]]);
+function d1(t){
+  const p=t1.at(t);let o=robot(p.x);
+  for(let i=0;i<3;i++)o+=rect(p.s,p.h+i*110,320,110,'y');
+  o+=rect(p.x+195,p.h+40,p.s-p.x-195,16,'g');
+  o+=rect(p.s-14-p.j,p.h+10,14,310,'r')+rect(p.s+320+p.j,p.h+10,14,310,'r');
+  $('s1').innerHTML=o;
+}
+
+// Scène 2 : linteau (c = centre, h = hauteur du centre, a = angle, p = descente de la pince, v = visibilité)
+const t2=timeline({x:0,c:400,h:55,a:0,p:80,v:1},[
+ [.8,{p:0}],[.6,{h:75}],[1.2,{x:100,c:500}],[.8,{h:175}],[2,{a:180}],[1.5,{h:375}],
+ [2,{x:460,c:860}],[.8,{p:25}],[1,{v:0}],[.8,{x:150}]]);
+function d2(t){
+  const p=t2.at(t),y=500-p.h;
+  let o=rect(700,0,110,320,'g')+rect(910,0,110,320,'g')+robot(p.x)+rect(p.x+185,p.h-10,45,20,'g');
+  o+=rect(p.c-160,p.h-55,320,110,'y');
+  o+=`<g opacity="${p.v}" transform="translate(0 ${p.p*(p.a>90?1:-1)}) rotate(${p.a} ${p.c} ${y})">`
+    +`<path class="r" d="M${p.c-25} ${y-60}h50v25h-8v-19h-34v19h-8z"/></g>`;
+  if(p.v>.5)o+=`<line x1="${p.x+200}" y1="${y}" x2="${p.c}" y2="${y}" stroke-dasharray="12 10"/><circle cx="${p.c}" cy="${y}" r="12" class="v"/>`;
+  $('s2').innerHTML=o;
+}
+
+// Scène 3 : Graal (g,gh = Graal ; q,qh = plaque ; h = pince ; j = ouverture)
+const t3=timeline({x:0,g:420,gh:0,h:130,j:25,q:240,qh:240},[
+ [1,{h:0}],[.5,{j:0}],[1.8,{h:240,gh:240}],[1,{qh:200}],[1,{q:420}],[1,{qh:240}],[.6,{j:25}],
+ [.6,{h:360}],[2,{x:330,g:750,q:750}],[1.2,{q:560}],[.5,{gh:230}],[.8,{x:200,q:430}]]);
+function d3(t){
+  const p=t3.at(t);
+  let o=rect(700,0,260,200,'g')+`<path class="r" d="M680 300H980V270H680z"/>`+robot(p.x);
+  o+=rect(p.x+195,p.qh-16,p.q-p.x-185,12,'v')+rect(p.q,p.qh-14,110,14,'v');
+  o+=rect(p.g,p.gh,110,110,'y');
+  if(p.h<355)o+=rect(p.g-14-p.j,p.h+30,14,60,'r')+rect(p.g+110+p.j,p.h+30,14,60,'r');
+  if(t>9.4)o+=rect(p.x+406,244,14,120,'r');
+  $('s3').innerHTML=o;
+}
+
+const t0=performance.now();
+requestAnimationFrame(function loop(n){d1(((n-t0)/1000)%t1.end);requestAnimationFrame(loop)});
+function player(btn,tl,draw){
+  let id;draw(0);
+  $(btn).onclick=()=>{
+    cancelAnimationFrame(id);const s=performance.now();
+    (function f(n){const t=Math.max(0,((n||s)-s)/1000);draw(Math.min(t,tl.end));
+      if(t<tl.end)id=requestAnimationFrame(f);else $(btn).textContent='Rejouer'})();
+  };
+}
+player('b2',t2,d2);
+player('b3',t3,d3);
+</script>
+</body>
+</html>
