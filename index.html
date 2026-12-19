@@ -3,114 +3,694 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nos mécanismes, Eurobot 2027</title>
-<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<title>Nos mécanismes — Eurobot 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#1e1e1e;--grey:#e9ecef;--y:#ffec99;--ys:#f08c00;--r:#ffc9c9;--rs:#e03131;--b:#a5d8ff;--bs:#1971c2;--v:#d0bfff}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14171c;--ink:#eef0f2;--grey:#343a40;--y:#7a5c00;--r:#7d2a2a;--b:#14466e;--v:#4b3a80}}
-body{margin:0 auto;padding:20px 16px;max-width:680px;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",sans-serif}
-h1,h2{font-family:Kalam,cursive;line-height:1.2}
-section{margin-top:48px}
-svg{width:100%;height:auto;stroke:var(--ink);stroke-width:2;font:13px "Nunito Sans",sans-serif}
+:root{
+  color-scheme:light;
+  --bg:#fff;--card:#f8f9fa;--ink:#1e1e1e;--muted:#555e67;--line:#d8dee4;
+  --grey:#e9ecef;--y:#ffec99;--ys:#e67700;--r:#ffc9c9;--rs:#e03131;
+  --b:#a5d8ff;--bs:#1971c2;--v:#d0bfff;--ok:#2b8a3e
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#14171c;--card:#1c2128;--ink:#eef0f2;--muted:#adb5bd;--line:#323942;
+    --grey:#343a40;--y:#7a5c00;--ys:#ffa94d;--r:#7d2a2a;--rs:#ff6b6b;
+    --b:#14466e;--bs:#74c0fc;--v:#4b3a80;--ok:#69db7c
+  }
+}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px 16px 56px;max-width:740px;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",sans-serif}
+h1,h2,h3{font-family:Kalam,cursive;line-height:1.2;margin-bottom:.4rem}
+h1{font-size:2rem}
+h2{font-size:1.55rem;margin-top:0}
+h3{font-size:1.15rem;margin-top:1.1rem}
+p{margin:.5rem 0 .85rem}
+nav{display:flex;flex-wrap:wrap;gap:14px;padding:10px 0;border-bottom:2px solid var(--line);margin-bottom:8px}
+nav a{color:var(--bs);font-weight:700;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.pill{font-size:.86rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+section{margin-top:44px;padding-top:8px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none;margin-top:24px}
+svg{width:100%;height:auto;display:block;stroke:var(--ink);stroke-width:2;font:12.5px "Nunito Sans",sans-serif;margin:12px 0 8px}
 text{fill:var(--ink);stroke:none}
-label{display:flex;gap:12px;align-items:center;margin:8px 0}
-label span{width:110px}
-input{flex:1;accent-color:var(--bs)}
-button{font:inherit;padding:6px 16px;border:2px solid var(--ink);border-radius:8px;background:var(--y);color:var(--ink);cursor:pointer}
-nav a{color:var(--bs);margin-right:16px}
+.svg-wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px}
+label{display:flex;gap:12px;align-items:center;margin:8px 0;font-size:.95rem}
+label span.lbl{width:108px;flex-shrink:0;font-weight:600}
+label span.val{width:84px;flex-shrink:0;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+input{flex:1;accent-color:var(--bs);cursor:pointer}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:inherit;font-weight:700;padding:6px 16px;border:2px solid var(--ink);border-radius:8px;background:var(--y);color:var(--ink);cursor:pointer}
+button.secondary{background:var(--card);border-width:1.5px;font-weight:600}
+button:hover{filter:brightness(.96)}
+.note{background:var(--card);border-left:4px solid var(--bs);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;font-size:.94rem}
+.note.warn{border-left-color:var(--ys)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:580px){.grid{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.92rem}
+.box strong{display:block;margin-bottom:4px}
+.box ul,.steps{margin:4px 0 0;padding-left:18px}
+.box li,.steps li{margin-bottom:4px}
+.steps{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 30px;font-size:.92rem}
+.steps li.active{color:var(--bs);font-weight:700}
+.phase-bar{display:inline-block;margin-top:4px;font-size:.9rem;font-weight:700;color:var(--bs)}
+.calc{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88rem;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin:6px 0}
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
 </style>
 </head>
 <body>
-<h1>Nos mécanismes pour Eurobot 2027</h1>
-<p>Trois modules à servos et moteur pas à pas, sans pneumatique. Déplace les curseurs ou lance l’animation. Ce sont des schémas de principe, encore à tester en vrai.</p>
-<nav><a href="#large">Grosse pince</a><a href="#tour">Élévateur</a><a href="#graal">Graal</a><a href="animations.html">Le robot en action</a></nav>
 
+<header>
+  <h1>Nos mécanismes pour Eurobot 2027</h1>
+  <p>Trois modules compacts actionnés par un <strong>lot de 4 servomoteurs 180°</strong> et un <strong>moteur pas à pas NEMA 17</strong>, sans pneumatique. Déplace les curseurs ou lance les animations pour visualiser chaque principe mécanique.</p>
+  <div class="meta">
+    <span class="pill">Base roulante : 20 × 28 cm</span>
+    <span class="pill">Hauteur max : 350 mm</span>
+    <span class="pill">Non déployé : 1 154 mm (< 1 200)</span>
+    <span class="pill">Déployé : 1 376 mm (< 1 400)</span>
+  </div>
+  <nav>
+    <a href="#large">1. Grosse pince</a>
+    <a href="#tour">2. Élévateur & petite pince</a>
+    <a href="#graal">3. Came du Graal</a>
+    <a href="animations.html">Le robot en action →</a>
+  </nav>
+  <p style="font-size:.88rem;color:var(--muted);margin-bottom:0"><em>Schémas de principe à valider sur maquette. Cette version reflète les cotes finales (grosse pince passée de 38–30 cm à 35–28 cm pour rester sous les 1 400 mm).</em></p>
+</header>
+
+<!-- ==================== MÉCANISME 1 : GROSSE PINCE ==================== -->
 <section id="large">
-<h2>Grosse pince</h2>
-<p>Un servo et un pignon entraînent deux crémaillères en sens opposés. L’écart passe de 38 à 30 cm.</p>
-<svg viewBox="0 0 440 220" role="img" aria-label="Deux plaques qui se rapprochent">
-<rect x="100" y="60" width="240" height="100" rx="20" fill="var(--b)"/>
-<g id="L"><rect x="10" y="20" width="20" height="180" fill="var(--y)"/><rect x="30" y="123" width="240" height="14" fill="var(--y)"/></g>
-<g id="R"><rect x="410" y="20" width="20" height="180" fill="var(--r)"/><rect x="170" y="83" width="240" height="14" fill="var(--r)"/></g>
-<g id="gear"><circle cx="220" cy="110" r="13" fill="var(--grey)"/><path d="M220 97V123M207 110H233"/></g>
-<text id="w" x="220" y="30" text-anchor="middle"></text>
-</svg>
-<label><span>Serrage</span><input id="s1" type="range" min="0" max="100" value="0"></label>
-<button data-t="s1">Animer</button>
+  <h2>1. Grosse pince avant (3 blocs)</h2>
+  <p>Deux plaques fixées sur supports OSB se rapprochent symétriquement de <strong>35 cm à 28 cm</strong> pour saisir un ensemble de 3 blocs (32 cm). <strong>Aucun soulèvement</strong> : les blocs restent sur la table et sont déplacés en poussant ou en tirant grâce au serrage latéral.</p>
+  <p>Un seul servo 180° entraîne un pignon placé entre deux crémaillères imprimées en 3D situées de part et d’autre : elles avancent donc en sens opposés d’une même distance et centrent automatiquement les blocs. Quatre roulements <strong>625ZZ</strong> guident les crémaillères.</p>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 440 232" role="img" aria-label="Grosse pince avant à deux crémaillères passant de 35 à 28 cm">
+      <!-- Support châssis -->
+      <rect x="100" y="65" width="240" height="110" rx="18" fill="var(--b)"/>
+      <!-- 3 blocs (32 cm = 320 px, x=60..380) -->
+      <g opacity=".65">
+        <rect x="60" y="178" width="320" height="20" rx="2" fill="var(--y)" stroke-dasharray="4 3" stroke-width="1.5"/>
+        <path d="M166.7 178V198M273.3 178V198" stroke-dasharray="3 2" stroke-width="1.2"/>
+      </g>
+      <path d="M60 207H380M60 203V211M380 203V211" stroke-width="1.3"/>
+      <text x="220" y="223" text-anchor="middle" font-size="11.5">Ensemble de 3 blocs : 32 cm</text>
+
+      <!-- Mâchoire gauche + crémaillère basse -->
+      <g id="L">
+        <rect x="25" y="38" width="20" height="164" rx="2" fill="var(--y)"/>
+        <rect x="45" y="134" width="225" height="14" fill="var(--y)"/>
+      </g>
+      <!-- Mâchoire droite + crémaillère haute -->
+      <g id="R">
+        <rect x="395" y="38" width="20" height="164" rx="2" fill="var(--r)"/>
+        <rect x="170" y="92" width="225" height="14" fill="var(--r)"/>
+      </g>
+
+      <!-- 4 roulements 625ZZ -->
+      <g fill="var(--grey)" stroke-width="1.6">
+        <circle cx="140" cy="154" r="5.5"/>
+        <circle cx="250" cy="154" r="5.5"/>
+        <circle cx="190" cy="86" r="5.5"/>
+        <circle cx="300" cy="86" r="5.5"/>
+      </g>
+      <text x="310" y="80" font-size="10.5">625ZZ (×4)</text>
+
+      <!-- Pignon central -->
+      <g id="gear">
+        <circle cx="220" cy="120" r="14" fill="var(--grey)"/>
+        <path d="M220 106V134M206 120H234" stroke-width="1.8"/>
+        <circle cx="220" cy="120" r="3" fill="var(--ink)"/>
+      </g>
+
+      <!-- Cote dynamique -->
+      <text id="w" x="220" y="24" text-anchor="middle" font-weight="700"></text>
+    </svg>
+    <label>
+      <span class="lbl">Serrage</span>
+      <input id="s1" type="range" min="0" max="100" value="0">
+      <span class="val" id="s1v">35,0 cm</span>
+    </label>
+    <div class="controls">
+      <button id="btn1" data-t="s1">Animer</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="box">
+      <strong>Pourquoi ce choix</strong>
+      <ul>
+        <li>1 seul servo 180° : synchronisation mécanique sans réglage logiciel.</li>
+        <li>Centrage automatique : absorbe <strong>1,5 cm</strong> de marge d’approche de chaque côté (35 cm pour 32 cm).</li>
+        <li>Plaques parallèles sur toute la course + roulements 625ZZ protégeant l’axe du servo.</li>
+        <li>Ouverture plafonnée à 35 cm pour tenir sous la limite déployée de 1 400 mm.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <strong>Points à valider en maquette</strong>
+      <ul>
+        <li>Course réglée jusqu’à 28 cm par sécurité : rotation du servo limitée au serrage réel sur les 32 cm.</li>
+        <li>Jeu des dents/roulements et force de serrage en <strong>marche arrière</strong> et en <strong>rotation sur place</strong>.</li>
+        <li>Hauteur des plaques ras la table (sans frotter) et éventuelle fine couche antidérapante.</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
+<!-- ==================== MÉCANISME 2 : ÉLÉVATEUR ==================== -->
 <section id="tour">
-<h2>Élévateur, rotation et petite pince</h2>
-<p>La vis monte le module, un servo tourne la pierre (0° mur, 90° tour, 180° porte) et un autre serre de 13 à 10 cm.</p>
-<svg viewBox="0 0 440 340" role="img" aria-label="Module qui monte le long de la vis, et pierre qui tourne">
-<rect x="180" y="30" width="24" height="270" fill="var(--grey)"/>
-<rect x="230" y="30" width="12" height="270" fill="var(--grey)"/>
-<rect x="166" y="300" width="52" height="30" fill="var(--bs)"/>
-<rect x="170" y="14" width="44" height="20" fill="var(--grey)"/>
-<g id="car">
-<rect x="170" y="250" width="80" height="34" rx="6" fill="var(--grey)"/>
-<rect x="134" y="248" width="36" height="38" fill="var(--v)"/>
-<rect x="40" y="244" width="94" height="8" fill="var(--grey)"/>
-<rect x="40" y="244" width="8" height="54" fill="var(--grey)"/>
-<rect id="jaw" x="126" y="244" width="8" height="54" fill="var(--y)"/>
-</g>
-<text x="252" y="120">Tige de guidage</text><text x="224" y="322">Moteur pas à pas</text>
-<text x="360" y="150" text-anchor="middle">Pierre vue de face</text>
-<g id="stone"><rect x="300" y="213" width="120" height="42" fill="var(--y)"/><circle cx="360" cy="234" r="5" fill="var(--rs)"/></g>
-</svg>
-<label><span>Hauteur</span><input id="s2" type="range" min="0" max="200" value="0"></label>
-<label><span>Rotation</span><input id="s3" type="range" min="0" max="180" value="0"></label>
-<label><span>Serrage</span><input id="s4" type="range" min="0" max="30" value="0"></label>
-<button data-t="s2,s3,s4">Animer</button>
+  <h2>2. Élévateur, rotation et petite pince</h2>
+  <p>Déplace un bloc seul en hauteur et l’oriente pour construire tours, murs ou portes, et dépose aussi le <strong>Graal</strong> sur la plaque du mécanisme 3. Un moteur pas à pas <strong>NEMA 17</strong> entraîne une <strong>vis trapézoïdale T8</strong> (écrou laiton) guidée par un profilé <strong>2020</strong> parallèle et un support <strong>KFL08</strong>.</p>
+  <p>Le chariot embarque une mâchoire fixe et une mâchoire mobile actionnée par crémaillère (course <strong>13 → 10 cm</strong>), plus un servo 180° de rotation (0° mur, 90° tour, 180° porte). Un <strong>capteur de fin de course bas</strong> assure l’initialisation (<em>homing</em>) au démarrage.</p>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 460 355" role="img" aria-label="Élévateur sur vis T8, profilé 2020, petite pince et rotation de la pierre">
+      <!-- Vis T8 + filetage -->
+      <rect x="180" y="30" width="16" height="270" fill="var(--grey)"/>
+      <g id="screwThreads" stroke-width="1" opacity=".5"></g>
+      <!-- Profilé 2020 -->
+      <rect x="226" y="30" width="16" height="270" fill="var(--grey)"/>
+      <line x1="234" y1="30" x2="234" y2="300" stroke-width="1" opacity=".55"/>
+
+      <!-- Support KFL08 haut & NEMA 17 bas -->
+      <rect x="166" y="12" width="44" height="18" rx="3" fill="var(--grey)"/>
+      <text x="188" y="9" text-anchor="middle" font-size="10">KFL08</text>
+      <rect x="162" y="300" width="52" height="34" rx="4" fill="var(--bs)"/>
+      <text x="222" y="321" font-size="11.5">NEMA 17</text>
+
+      <!-- Fin de course bas -->
+      <rect x="244" y="282" width="14" height="16" rx="2" fill="var(--rs)"/>
+      <text x="263" y="294" font-size="10.5">FDC bas (homing)</text>
+
+      <!-- Labels guidage -->
+      <text x="174" y="118" text-anchor="end" font-size="11">Vis T8</text>
+      <text x="249" y="118" font-size="11">Profilé 2020</text>
+
+      <!-- Chariot mobile -->
+      <g id="car">
+        <rect x="168" y="248" width="82" height="34" rx="6" fill="var(--grey)"/>
+        <!-- Servo rotation 180° -->
+        <rect x="132" y="246" width="36" height="38" rx="4" fill="var(--v)"/>
+        <text x="150" y="269" text-anchor="middle" font-size="10" font-weight="700">180°</text>
+        <!-- Bras & mâchoire fixe -->
+        <rect x="36" y="242" width="96" height="8" fill="var(--grey)"/>
+        <rect x="36" y="242" width="8" height="54" fill="var(--grey)"/>
+        <!-- Mâchoire mobile -->
+        <rect id="jaw" x="122" y="242" width="8" height="54" fill="var(--y)"/>
+        <text id="gripTxt" x="83" y="235" text-anchor="middle" font-size="10.5" font-weight="700"></text>
+      </g>
+
+      <!-- Pierre vue de face -->
+      <text x="365" y="145" text-anchor="middle" font-weight="700">Pierre vue de face</text>
+      <g id="stone">
+        <rect x="315" y="206" width="100" height="36" rx="3" fill="var(--y)"/>
+        <circle cx="365" cy="214" r="4.5" fill="var(--rs)"/>
+      </g>
+      <text id="rotTxt" x="365" y="294" text-anchor="middle" font-weight="700" font-size="12"></text>
+    </svg>
+
+    <label>
+      <span class="lbl">Hauteur</span>
+      <input id="s2" type="range" min="0" max="195" value="0">
+      <span class="val" id="s2v">0,0 cm</span>
+    </label>
+    <label>
+      <span class="lbl">Rotation</span>
+      <input id="s3" type="range" min="0" max="180" value="0">
+      <span class="val" id="s3v">0°</span>
+    </label>
+    <label>
+      <span class="lbl">Serrage</span>
+      <input id="s4" type="range" min="0" max="30" value="0">
+      <span class="val" id="s4v">13,0 cm</span>
+    </label>
+    <div class="controls">
+      <button id="btn2" data-t="s2,s3,s4">Animer</button>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <strong>Compatibilité avec le Graal :</strong> la petite pince se resserre actuellement de <strong>13 à 10 cm</strong> pour un bloc standard. Si le Graal retenu est un cube proche du minimum réglementaire (62–65 mm), il faudra augmenter la course de la crémaillère (ou prévoir une face saisie ≥ 10 cm).
+  </div>
+
+  <div class="grid">
+    <div class="box">
+      <strong>Pourquoi ce choix</strong>
+      <ul>
+        <li>Sépare vitesse (grosse pince au sol) et précision (tours/portes).</li>
+        <li>NEMA 17 + vis T8 : positionnement exact de chaque étage et tenue en hauteur (selon le pas choisi).</li>
+        <li>Le profilé 2020 parallèle reprend le porte-à-faux de la pince et du bloc.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <strong>Points à valider en maquette</strong>
+      <ul>
+        <li>Effort en porte-à-faux sur l’axe du servo de rotation (poids de la pince + bloc).</li>
+        <li>Vitesse de montée/descente et irréversibilité de la vis T8 moteur coupé.</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
+<!-- ==================== MÉCANISME 3 : CAME DU GRAAL ==================== -->
 <section id="graal">
-<h2>Came du Graal</h2>
-<p>Le tube rainuré est fixe. Le servo fait tourner un axe carré : les deux ergots suivent les rainures, donc le bras monte de 4 cm entre 0 et 180°, puis reste en haut jusqu’à 270°.</p>
-<svg viewBox="0 0 440 330" role="img" aria-label="Bras qui tourne et monte dans un tube fixe">
-<rect x="80" y="130" width="100" height="150" rx="8" fill="var(--grey)"/>
-<rect x="95" y="280" width="70" height="40" fill="var(--v)"/>
-<g id="grooves" fill="none" stroke-width="10" opacity=".35"></g>
-<g id="arm"><path id="rod" fill="none" stroke="var(--rs)" stroke-width="8"/><rect id="plate" y="86" width="36" height="10" fill="var(--r)"/></g>
-<circle id="p1" r="7" fill="var(--rs)"/><circle id="p2" r="7" fill="var(--rs)"/>
-<text x="340" y="40" text-anchor="middle">Vue de dessus</text>
-<circle cx="340" cy="140" r="70" fill="none" stroke-dasharray="4 5"/>
-<rect x="255" y="120" width="8" height="40" fill="var(--rs)"/><text x="250" y="180">Mur</text>
-<g id="top"><path d="M340 140H410" stroke-width="7"/><rect x="396" y="126" width="28" height="28" fill="var(--r)"/></g>
-<circle cx="340" cy="140" r="12" fill="var(--grey)"/>
-<text id="g" x="330" y="260" text-anchor="middle"></text>
-</svg>
-<label><span>Angle</span><input id="s5" type="range" min="0" max="270" value="0"></label>
-<button data-t="s5">Animer</button>
+  <h2>3. Came cylindrique du Graal</h2>
+
+  <div class="note">
+    <strong>Pourquoi ce mécanisme est indispensable (calcul des hauteurs)</strong>
+    <p style="margin:.3rem 0">Le règlement limite les actionneurs à <strong>35 cm max</strong> et exige que le bas du Graal (cube > 60 mm, soit <strong>62–65 mm</strong> en pratique pour marge à l’homologation) repose librement à <strong>plus de 30 cm</strong> sur le toit du robot (objectif : <strong>30,5–31 cm</strong>).</p>
+    <div class="calc">
+      Pince seule en butée (épaisseur 1 cm) : 35 − 1 − 6,5 = <strong>27,5 cm</strong> (28 cm pour 6 cm)<br>
+      Écart manquant sous le toit (30,5–31 cm) : <strong>2,5 à 3,5 cm</strong><br>
+      Si la pince montait avec la came (+5 cm) : 35 + 5 = <strong>40 cm (INTERDIT)</strong><br>
+      <strong>Plaque seule (+5 cm) :</strong> 27,5 + 5 = <strong>32,5 cm</strong> (1,5–2 cm au-dessus du toit, 2,5 cm sous 35 cm)
+    </div>
+    <p style="margin:.25rem 0 0"><strong>Principe clé :</strong> la petite pince pose le Graal sur la <strong>plaque</strong> à 27,5–28 cm, le lâche puis s’écarte. <strong>Seule la plaque</strong> monte de <strong>+5 cm</strong> via la came cylindrique. Le mur fixe (sommet vers <strong>34–34,5 cm</strong>) laisse 2–3 mm de jeu au-dessus de la plaque.</p>
+  </div>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 540 370" role="img" aria-label="Came cylindrique du Graal en vue de côté et vue de dessus">
+      <!-- ===== VUE DE CÔTÉ (x=0..275) ===== -->
+      <text x="125" y="18" text-anchor="middle" font-weight="700">Vue de côté (hauteurs réelles)</text>
+
+      <!-- Lignes de référence hauteurs (10 px = 1 cm ; y=144 → 27,5 cm) -->
+      <line x1="14" y1="69" x2="220" y2="69" stroke="var(--rs)" stroke-dasharray="5 4" stroke-width="1.4"/>
+      <text x="224" y="73" font-size="10.5" fill="var(--rs)" font-weight="700">35 cm max</text>
+
+      <line x1="14" y1="94" x2="220" y2="94" stroke="var(--muted)" stroke-dasharray="2 3" stroke-width="1"/>
+      <text x="224" y="98" font-size="10" fill="var(--muted)">32,5 cm (+5)</text>
+
+      <line x1="14" y1="114" x2="220" y2="114" stroke="var(--ys)" stroke-dasharray="4 3" stroke-width="1.5"/>
+      <text x="224" y="118" font-size="10.5" fill="var(--ys)" font-weight="700">30,5 cm (toit)</text>
+
+      <line x1="14" y1="144" x2="220" y2="144" stroke="var(--muted)" stroke-dasharray="2 3" stroke-width="1"/>
+      <text x="224" y="148" font-size="10" fill="var(--muted)">27,5 cm (0°)</text>
+
+      <!-- Tube rainuré fixe + servo -->
+      <rect x="80" y="182" width="90" height="120" rx="8" fill="var(--grey)"/>
+      <text x="125" y="355" text-anchor="middle" font-size="10.5">Servo 180° ×1,5 (ou 270°)</text>
+      <rect x="92" y="302" width="66" height="32" rx="4" fill="var(--v)"/>
+      <text x="125" y="322" text-anchor="middle" font-size="10" font-weight="700">Servo</text>
+      <g id="grooves" fill="none" stroke-width="9" opacity=".35"></g>
+
+      <!-- Mur fixe en vue de côté (à 180°, x=58..66, 3 px au-dessus de la plaque haute y=94) -->
+      <rect x="58" y="77" width="8" height="14" rx="1" fill="var(--rs)"/>
+      <text x="70" y="88" font-size="10" fill="var(--rs)" font-weight="700">Mur</text>
+
+      <!-- Petite pince fantôme lors du dépôt à 0° -->
+      <g id="ghostGrip" opacity="0">
+        <path d="M180 86V110M184 110H216M216 86V110" fill="none" stroke="var(--bs)" stroke-dasharray="3 2" stroke-width="2"/>
+        <text x="200" y="82" text-anchor="middle" font-size="9.5" fill="var(--bs)" font-weight="700">Pince (pose)</text>
+      </g>
+
+      <!-- Bras & plaque mobile (seule la plaque monte de +5 cm) -->
+      <g id="arm">
+        <path id="rod" fill="none" stroke="var(--rs)" stroke-width="7" stroke-linejoin="round"/>
+        <rect id="plate" y="144" width="36" height="8" rx="1.5" fill="var(--r)"/>
+      </g>
+
+      <!-- Cube Graal en vue de côté -->
+      <g id="cubeSide" style="display:none">
+        <rect id="cubeSideRect" width="28" height="32" rx="3" fill="var(--y)"/>
+        <text id="cubeSideTxt" text-anchor="middle" font-size="11" font-weight="700">G</text>
+      </g>
+
+      <!-- Ergots -->
+      <circle id="p1" r="6" fill="var(--rs)"/>
+      <circle id="p2" r="6" fill="var(--rs)"/>
+
+      <!-- Séparateur -->
+      <line x1="292" y1="22" x2="292" y2="335" stroke="var(--line)" stroke-width="1"/>
+
+      <!-- ===== VUE DE DESSUS (cx=415, cy=185, r=64) ===== -->
+      <text x="415" y="18" text-anchor="middle" font-weight="700">Vue de dessus</text>
+      <!-- Zone toit où le Graal retombe librement -->
+      <rect x="318" y="176" width="66" height="50" rx="6" fill="var(--y)" fill-opacity=".22" stroke="var(--ys)" stroke-dasharray="4 3" stroke-width="1.5"/>
+      <text x="351" y="240" text-anchor="middle" font-size="10.5" fill="var(--ys)" font-weight="700">Toit (> 30 cm)</text>
+
+      <!-- Trajectoire circulaire -->
+      <circle cx="415" cy="185" r="64" fill="none" stroke-dasharray="4 5" stroke-width="1.5"/>
+      <text x="415" y="98" text-anchor="middle" font-size="10.5" fill="var(--muted)">270° (départ / fin)</text>
+      <text x="492" y="189" text-anchor="start" font-size="10.5" fill="var(--muted)">0° dépôt</text>
+
+      <!-- Bras & plaque (sous le mur fixe) -->
+      <g id="top">
+        <path d="M415 185H479" stroke-width="7"/>
+        <rect x="466" y="172" width="26" height="26" rx="2" fill="var(--r)"/>
+      </g>
+
+      <!-- Cube Graal en vue de dessus -->
+      <g id="cubeTop" style="display:none">
+        <rect id="cubeTopRect" width="22" height="22" rx="3" fill="var(--y)"/>
+        <text id="cubeTopTxt" text-anchor="middle" font-size="10.5" font-weight="700">G</text>
+      </g>
+
+      <!-- Mur fixe en vue de dessus (au-dessus du passage de la plaque) -->
+      <rect x="322" y="166" width="52" height="8" rx="1.5" fill="var(--rs)"/>
+      <text x="316" y="173" text-anchor="end" font-size="10.5" fill="var(--rs)" font-weight="700">Mur</text>
+
+      <!-- Axe central -->
+      <circle cx="415" cy="185" r="11" fill="var(--grey)"/>
+
+      <!-- Readouts -->
+      <text id="g" x="415" y="294" text-anchor="middle" font-weight="700" font-size="13"></text>
+      <text id="gPhase" x="415" y="316" text-anchor="middle" font-size="11.5" fill="var(--bs)"></text>
+      <text x="125" y="174" text-anchor="middle" font-size="9.5" fill="var(--muted)">Tube rainuré fixe</text>
+    </svg>
+
+    <label>
+      <span class="lbl">Angle came</span>
+      <input id="s5" type="range" min="0" max="270" value="270">
+      <span class="val" id="s5v">270°</span>
+    </label>
+    <div class="controls">
+      <button id="btnGraal">Lancer le cycle</button>
+      <button id="btnResetGraal" class="secondary">Réinitialiser (haut à vide)</button>
+      <span class="phase-bar" id="phaseText"></span>
+    </div>
+  </div>
+
+  <h3>Séquence réelle (à l’arrêt)</h3>
+  <ol class="steps" id="graalSteps">
+    <li data-st="0"><strong>Départ en position haute (270°) :</strong> la plaque attend en haut (32,5–33 cm), à vide.</li>
+    <li data-st="1"><strong>Descente à vide (270° → 0°) :</strong> la plaque passe sans frotter sous le mur fixe et descend à 27,5–28 cm.</li>
+    <li data-st="2"><strong>Dépôt du Graal (0°) :</strong> la petite pince pose le Graal sur la plaque, le lâche puis s’écarte.</li>
+    <li data-st="3"><strong>Montée et rotation (0° → 180°) :</strong> seule la plaque monte de <strong>+5 cm</strong> jusqu’à 32,5–33 cm.</li>
+    <li data-st="4"><strong>Éjection et fin en haut (180° → 270°) :</strong> sur le palier plat, le mur retient le Graal qui tombe librement sur le toit (> 30 cm). La plaque <strong>reste en position haute (270°)</strong> pour éviter tout contact.</li>
+  </ol>
+
+  <div class="grid">
+    <div class="box">
+      <strong>Actionnement & avantages</strong>
+      <ul>
+        <li>1 servo <strong>180°</strong> du lot + <strong>engrenage ×1,5</strong> pour couvrir 270° (ou servo 270° direct si dispo au labo).</li>
+        <li>Réutilise la petite pince existante : aucun bras supplémentaire.</li>
+        <li>Palier plat (180° → 270°) : maintien en haut sans forcer sur le servo.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <strong>Points à valider en maquette</strong>
+      <ul>
+        <li>Couple restant avec l’engrenage ×1,5 (couple divisé par 1,5), frottements et raccords arrondis de la rainure.</li>
+        <li>Jeu de 2–3 mm sous le mur fixe et surface de plaque lisse (pour que le Graal glisse sans basculer).</li>
+        <li>Chute libre sur le toit (> 30 cm) sans gêner le maintien final à 270°.</li>
+      </ul>
+    </div>
+  </div>
 </section>
+
+<footer>
+  Projet Eurobot 2027 — <a href="animations.html" style="color:var(--bs)">Voir le robot en action</a>. Les dimensions de référence de cette page correspondent à la version finale du rapport (grosse pince 35 → 28 cm, came du Graal +5 cm).
+</footer>
 
 <script>
-const $=i=>document.getElementById(i),set=(i,k,v)=>$(i).setAttribute(k,v);
-const rise=a=>Math.min(a,180)/180*60;
-function draw(){
-const k=$('s1').value/100,d=40*k;
-set('L','transform',`translate(${d} 0)`);set('R','transform',`translate(${-d} 0)`);
-set('gear','transform',`rotate(${-180*k} 220 110)`);
-$('w').textContent=`Écart : ${(38-8*k).toFixed(1)} cm`;
-set('car','transform',`translate(0 ${-+$('s2').value})`);
-set('jaw','x',126-$('s4').value*1.6);
-set('stone','transform',`rotate(${$('s3').value} 360 234)`);
-const t=+$('s5').value,y=250-rise(t),pts=[-60,120].map(o=>(t+o)*Math.PI/180);
-pts.forEach((q,i)=>{const p='p'+(i+1);set(p,'cx',130+50*Math.sin(q));set(p,'cy',y);set(p,'opacity',Math.cos(q)>0?1:.25)});
-const x=130+110*Math.cos(t*Math.PI/180);
-set('rod','d',`M130 ${y}V91H${x}`);set('plate','x',x-18);
-set('arm','transform',`translate(0 ${-rise(t)})`);
-set('rod','d',`M130 250V91H${x}`);
-set('top','transform',`rotate(${t} 340 140)`);
-$('g').textContent=`${t}°, montée ${(rise(t)/15).toFixed(1)} cm`;
+const $ = id => document.getElementById(id);
+const set = (id, k, v) => $(id).setAttribute(k, v);
+const fmt = (n, d = 1) => n.toFixed(d).replace('.', ',');
+
+// Filetage décoratif de la vis T8
+(() => {
+  let path = '';
+  for (let y = 34; y <= 296; y += 7) path += `M180 ${y}L196 ${y - 4}`;
+  $('screwThreads').innerHTML = `<path d="${path}"/>`;
+})();
+
+// Rainures du tube fixe (came du Graal : +50 px = +5 cm entre 0° et 180°)
+const rise = a => Math.min(Math.max(a, 0), 180) / 180 * 50;
+$('grooves').innerHTML = [-60, 120].map(o => {
+  let d = '', on = false;
+  for (let a = 0; a <= 270; a += 3) {
+    const q = (a + o) * Math.PI / 180;
+    if (Math.cos(q) > 0) {
+      d += (on ? 'L' : 'M') + (125 + 45 * Math.sin(q)).toFixed(1) + ' ' + (282 - rise(a)).toFixed(1);
+      on = true;
+    } else on = false;
+  }
+  return `<path d="${d}"/>`;
+}).join('');
+
+// ===== 1. GROSSE PINCE (35 -> 28 cm) =====
+function drawLarge() {
+  const k = +$('s1').value / 100;
+  const d = 35 * k; // 3,5 cm par mâchoire (10 px = 1 cm)
+  const gap = 35 - 7 * k;
+  set('L', 'transform', `translate(${d} 0)`);
+  set('R', 'transform', `translate(${-d} 0)`);
+  set('gear', 'transform', `rotate(${(-d / 14 * 180 / Math.PI).toFixed(2)} 220 120)`);
+  $('s1v').textContent = `${fmt(gap)} cm`;
+  if (gap > 32.05) {
+    $('w').textContent = `Écart : ${fmt(gap)} cm (marge ${fmt((gap - 32) / 2)} cm / côté)`;
+  } else if (gap >= 31.85) {
+    $('w').textContent = `Écart : 32,0 cm (contact des 3 blocs)`;
+  } else {
+    $('w').textContent = `Écart : ${fmt(gap)} cm (serrage — arrêté au contact en vrai)`;
+  }
 }
-$('grooves').innerHTML=[-60,120].map(o=>{let s='',on=false;for(let a=0;a<=270;a+=3){const q=(a+o)*Math.PI/180;if(Math.cos(q)>0){s+=(on?'L':'M')+(130+50*Math.sin(q))+' '+(250-rise(a));on=true}else on=false}return `<path d="${s}"/>`}).join('');
-document.querySelectorAll('input').forEach(i=>i.oninput=draw);
-document.querySelectorAll('button').forEach(b=>{let id;b.onclick=()=>{
-if(id){clearInterval(id);id=0;b.textContent='Animer';return}
-let n=0;b.textContent='Pause';
-id=setInterval(()=>{const k=(1-Math.cos(++n/30))/2;b.dataset.t.split(',').forEach(i=>$(i).value=k*$(i).max);draw()},30)}});
-draw();
+
+// ===== 2. ÉLÉVATEUR & PETITE PINCE =====
+function drawTour() {
+  const h = +$('s2').value;
+  const rot = +$('s3').value;
+  const grip = +$('s4').value;
+  const gap = 13 - grip / 10;
+  set('car', 'transform', `translate(0 ${-h})`);
+  set('jaw', 'x', (122 - grip * 0.6).toFixed(1));
+  set('stone', 'transform', `rotate(${rot} 365 224)`);
+  $('gripTxt').textContent = `${fmt(gap)} cm`;
+  $('s2v').textContent = `+${fmt(h / 10)} cm`;
+  $('s3v').textContent = `${rot}°`;
+  $('s4v').textContent = `${fmt(gap)} cm`;
+  let mode = '';
+  if (rot <= 12) mode = ' · Mur';
+  else if (rot >= 78 && rot <= 102) mode = ' · Tour';
+  else if (rot >= 168) mode = ' · Porte';
+  $('rotTxt').textContent = `${rot}°${mode}`;
+}
+
+// Animations simples (oscillation) pour #large et #tour
+['btn1', 'btn2'].forEach(bid => {
+  const b = $(bid);
+  let id = 0, n = 0;
+  b.onclick = () => {
+    if (id) { clearInterval(id); id = 0; b.textContent = 'Animer'; return; }
+    b.textContent = 'Pause';
+    id = setInterval(() => {
+      const k = (1 - Math.cos(++n / 32)) / 2;
+      b.dataset.t.split(',').forEach(sid => { $(sid).value = Math.round(k * $(sid).max); });
+      drawLarge();
+      drawTour();
+    }, 30);
+  };
+});
+['s1'].forEach(id => $(id).oninput = drawLarge);
+['s2', 's3', 's4'].forEach(id => $(id).oninput = drawTour);
+
+// ===== 3. CAME DU GRAAL (cycle exact : haut vide -> bas -> dépôt -> montée +5 cm -> éjection -> reste en haut) =====
+let graalState = 'empty'; // 'empty' | 'depositing' | 'loaded' | 'dropped'
+let dropAnim = 0;         // 0 = sur la plaque (y=94), 1 = posé sur le toit (y=114)
+let gripOpacity = 0;
+let prevT = 270;
+let activeStep = 0;
+
+function updateStepHighlight(idx) {
+  activeStep = idx;
+  document.querySelectorAll('#graalSteps li').forEach(li => {
+    li.classList.toggle('active', +li.dataset.st === idx);
+  });
+}
+
+function drawGraal() {
+  const t = +$('s5').value;
+  const r = rise(t);
+  const rad = t * Math.PI / 180;
+  const yPin = 282 - r;
+
+  [-60, 120].forEach((o, i) => {
+    const q = (t + o) * Math.PI / 180;
+    const p = 'p' + (i + 1);
+    set(p, 'cx', (125 + 45 * Math.sin(q)).toFixed(1));
+    set(p, 'cy', yPin.toFixed(1));
+    set(p, 'opacity', Math.cos(q) > 0 ? 1 : 0.25);
+  });
+
+  const xSide = 125 + 75 * Math.cos(rad);
+  set('arm', 'transform', `translate(0 ${-r.toFixed(1)})`);
+  set('rod', 'd', `M125 282V148H${xSide.toFixed(1)}`);
+  set('plate', 'x', (xSide - 18).toFixed(1));
+  set('top', 'transform', `rotate(${t} 415 185)`);
+  set('ghostGrip', 'opacity', gripOpacity.toFixed(2));
+
+  // Position du cube Graal
+  const cs = $('cubeSide'), ct = $('cubeTop');
+  if (graalState === 'empty' || (graalState === 'depositing' && gripOpacity < 0.8)) {
+    cs.style.display = 'none';
+    ct.style.display = 'none';
+  } else if (graalState === 'loaded' || graalState === 'depositing') {
+    cs.style.display = '';
+    ct.style.display = '';
+    const xCube = xSide - 14;
+    const yCube = (144 - r) - 32;
+    set('cubeSideRect', 'x', xCube.toFixed(1));
+    set('cubeSideRect', 'y', yCube.toFixed(1));
+    set('cubeSideTxt', 'x', xSide.toFixed(1));
+    set('cubeSideTxt', 'y', (yCube + 20).toFixed(1));
+
+    const cxTop = 415 + 64 * Math.cos(rad);
+    const cyTop = 185 + 64 * Math.sin(rad);
+    set('cubeTopRect', 'x', (cxTop - 11).toFixed(1));
+    set('cubeTopRect', 'y', (cyTop - 11).toFixed(1));
+    set('cubeTopTxt', 'x', cxTop.toFixed(1));
+    set('cubeTopTxt', 'y', (cyTop + 4).toFixed(1));
+  } else { // dropped
+    cs.style.display = '';
+    ct.style.display = '';
+    const yDrop = 62 + 20 * dropAnim; // 62 -> 82 (bas du cube sur toit y=114)
+    set('cubeSideRect', 'x', '26');
+    set('cubeSideRect', 'y', yDrop.toFixed(1));
+    set('cubeSideTxt', 'x', '40');
+    set('cubeSideTxt', 'y', (yDrop + 20).toFixed(1));
+
+    // Reste arrêté contre le mur fixe à ~180° dans la zone toit
+    set('cubeTopRect', 'x', '340');
+    set('cubeTopRect', 'y', '174');
+    set('cubeTopTxt', 'x', '351');
+    set('cubeTopTxt', 'y', '189');
+  }
+
+  const hPlate = 27.5 + r / 10;
+  $('s5v').textContent = `${Math.round(t)}°`;
+  $('g').textContent = `${Math.round(t)}° · montée +${fmt(r / 10)} cm · plaque ${fmt(hPlate)} cm`;
+
+  let ph = '';
+  if (graalState === 'empty') {
+    if (t >= 265) { ph = 'Position haute de départ (à vide)'; updateStepHighlight(0); }
+    else { ph = 'Descente à vide vers 0°'; updateStepHighlight(1); }
+  } else if (graalState === 'depositing') {
+    ph = 'Dépôt du Graal par la petite pince'; updateStepHighlight(2);
+  } else if (graalState === 'loaded') {
+    if (t <= 5) { ph = 'Graal posé sur la plaque (0°)'; updateStepHighlight(2); }
+    else { ph = 'Montée +5 cm avec le Graal (sans la pince)'; updateStepHighlight(3); }
+  } else {
+    ph = t >= 268 ? 'Graal posé sur le toit · plaque reste en haut' : 'Éjection par le mur · chute sur le toit';
+    updateStepHighlight(4);
+  }
+  $('gPhase').textContent = ph;
+  $('phaseText').textContent = ph;
+}
+
+// Machine à états du cycle automatique (requestAnimationFrame)
+let rafId = 0, lastTs = 0, cyclePhase = 'idle', phaseTimer = 0;
+
+function stopCycle(label) {
+  if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  $('btnGraal').textContent = label;
+}
+
+function resetGraal() {
+  stopCycle('Lancer le cycle');
+  cyclePhase = 'idle';
+  graalState = 'empty';
+  dropAnim = 0;
+  gripOpacity = 0;
+  prevT = 270;
+  $('s5').value = 270;
+  drawGraal();
+}
+
+function stepCycle(ts) {
+  if (!lastTs) lastTs = ts;
+  const dt = Math.min((ts - lastTs) / 1000, 0.05);
+  lastTs = ts;
+
+  let t = +$('s5').value;
+
+  if (cyclePhase === 'down') {
+    t = Math.max(0, t - 150 * dt);
+    $('s5').value = t;
+    if (t <= 0) {
+      cyclePhase = 'deposit';
+      phaseTimer = 0;
+      graalState = 'depositing';
+    }
+  } else if (cyclePhase === 'deposit') {
+    phaseTimer += dt;
+    // La pince descend, lâche le cube (t=0.45s), puis se retire
+    gripOpacity = phaseTimer < 0.3 ? phaseTimer / 0.3
+                : phaseTimer < 0.7 ? 1
+                : Math.max(0, 1 - (phaseTimer - 0.7) / 0.3);
+    if (phaseTimer >= 1.0) {
+      gripOpacity = 0;
+      graalState = 'loaded';
+      cyclePhase = 'up';
+    }
+  } else if (cyclePhase === 'up') {
+    t = Math.min(182, t + 95 * dt);
+    $('s5').value = t;
+    if (t >= 182) {
+      graalState = 'dropped';
+      dropAnim = 0;
+      cyclePhase = 'eject';
+    }
+  } else if (cyclePhase === 'eject') {
+    t = Math.min(270, t + 75 * dt);
+    dropAnim = Math.min(1, dropAnim + 3.2 * dt);
+    $('s5').value = t;
+    if (t >= 270 && dropAnim >= 1) {
+      cyclePhase = 'done';
+      drawGraal();
+      stopCycle('Rejouer le cycle');
+      return;
+    }
+  }
+
+  prevT = t;
+  drawGraal();
+  rafId = requestAnimationFrame(stepCycle);
+}
+
+$('btnGraal').onclick = () => {
+  if (rafId) {
+    stopCycle('Reprendre');
+    return;
+  }
+  if (cyclePhase === 'idle' || cyclePhase === 'done') {
+    graalState = 'empty';
+    dropAnim = 0;
+    gripOpacity = 0;
+    $('s5').value = 270;
+    prevT = 270;
+    cyclePhase = 'down';
+  }
+  lastTs = 0;
+  $('btnGraal').textContent = 'Pause';
+  rafId = requestAnimationFrame(stepCycle);
+};
+
+$('btnResetGraal').onclick = resetGraal;
+
+// Manipulation manuelle au curseur
+$('s5').oninput = () => {
+  stopCycle('Lancer le cycle');
+  cyclePhase = 'idle';
+  gripOpacity = 0;
+  const t = +$('s5').value;
+  if (t <= 4) {
+    graalState = 'loaded';
+    dropAnim = 0;
+  } else if (graalState === 'loaded' && t >= 182) {
+    graalState = 'dropped';
+    dropAnim = 1;
+  }
+  prevT = t;
+  drawGraal();
+};
+
+// Initialisation
+drawLarge();
+drawTour();
+drawGraal();
 </script>
 </body>
 </html>
